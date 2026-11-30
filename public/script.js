@@ -11,6 +11,45 @@ const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 // ==========================================
+// PROJECT DATA
+// ==========================================
+
+const featuredProjects = [
+  {
+    title: "CodeLens AI – AI Code Review Assistant",
+    description:
+      "An AI-powered code review application designed to analyze code and provide useful feedback to help developers improve code quality.",
+    technologies: ["AI", "JavaScript", "Web Development"],
+    liveUrl: "https://codelense-ai-ten.vercel.app/",
+    githubUrl: ""
+  },
+  {
+    title: "DocuMind AI – RAG-Powered Document Assistant",
+    description:
+      "An AI-powered application that allows users to upload documents and ask questions based on their content. Built with a React frontend, Express backend, and vector database integration.",
+    technologies: ["React", "Node.js", "Express", "RAG", "Qdrant"],
+    liveUrl: "https://documind-ai-eight-pi.vercel.app/",
+    githubUrl: "https://github.com/VIGNESHWARAN-1249/Documind-AI"
+  },
+  {
+    title: "Rapid Rescue – Emergency Response System",
+    description:
+      "An emergency response system designed to detect sudden impacts or crashes and send an alert with the current location to a registered emergency contact.",
+    technologies: ["Application Development", "Location Services", "Emergency Alerts"],
+    liveUrl: "",
+    githubUrl: ""
+  },
+  {
+    title: "Mnetir Mentrix – Mentor–Mentee Platform",
+    description:
+      "A platform connecting mentors and mentees, featuring test uploads, placement readiness assessment, and AI-assisted guidance.",
+    technologies: ["Web Development", "AI Integration", "Mentorship"],
+    liveUrl: "",
+    githubUrl: ""
+  }
+];
+
+// ==========================================
 // CURRENT YEAR
 // ==========================================
 
@@ -27,7 +66,6 @@ if (yearElement) {
 if (menuToggle && navLinks) {
   menuToggle.addEventListener("click", () => {
     const isOpen = navLinks.classList.toggle("open");
-
     menuToggle.setAttribute("aria-expanded", String(isOpen));
   });
 
@@ -54,7 +92,9 @@ if (menuToggle && navLinks) {
 // ==========================================
 
 function safeExternalLink(url) {
-  if (!url || typeof url !== "string") return null;
+  if (!url || typeof url !== "string") {
+    return null;
+  }
 
   try {
     const parsed = new URL(url);
@@ -70,7 +110,7 @@ function safeExternalLink(url) {
 }
 
 // ==========================================
-// PROJECT CARD CREATION
+// CREATE PROJECT CARD
 // ==========================================
 
 function renderProject(project) {
@@ -79,7 +119,14 @@ function renderProject(project) {
 
   const top = document.createElement("div");
   top.className = "project-top";
-  top.innerHTML = "<span>✳</span><span>↗</span>";
+
+  const symbol = document.createElement("span");
+  symbol.textContent = "✳";
+
+  const arrow = document.createElement("span");
+  arrow.textContent = "↗";
+
+  top.append(symbol, arrow);
 
   const title = document.createElement("h3");
   title.textContent = project.title || "Untitled Project";
@@ -113,7 +160,6 @@ function renderProject(project) {
     liveLink.target = "_blank";
     liveLink.rel = "noopener noreferrer";
     liveLink.textContent = "Live Demo ↗";
-
     links.appendChild(liveLink);
   }
 
@@ -123,16 +169,10 @@ function renderProject(project) {
     githubLink.target = "_blank";
     githubLink.rel = "noopener noreferrer";
     githubLink.textContent = "GitHub ↗";
-
     links.appendChild(githubLink);
   }
 
-  card.append(
-    top,
-    title,
-    description,
-    technologies
-  );
+  card.append(top, title, description, technologies);
 
   if (links.childElementCount > 0) {
     card.appendChild(links);
@@ -142,64 +182,57 @@ function renderProject(project) {
 }
 
 // ==========================================
-// LOAD PROJECTS FROM MONGODB API
+// LOAD PROJECTS
 // ==========================================
 
 async function loadProjects() {
   if (!projectsGrid) return;
 
-  projectsGrid.innerHTML = `
-    <p class="loading-text">Loading projects...</p>
-  `;
+  projectsGrid.innerHTML =
+    '<p class="loading-text">Loading projects...</p>';
 
   if (projectsNote) {
     projectsNote.textContent = "";
   }
 
+  let projects = [...featuredProjects];
+
   try {
     const response = await fetch("/api/projects");
 
-    if (!response.ok) {
-      throw new Error("Unable to fetch projects.");
+    if (response.ok) {
+      const databaseProjects = await response.json();
+
+      if (Array.isArray(databaseProjects)) {
+        // Keep the featured projects and add any extra
+        // projects stored in MongoDB without duplicates.
+        const existingTitles = new Set(
+          projects.map((project) =>
+            (project.title || "").trim().toLowerCase()
+          )
+        );
+
+        databaseProjects.forEach((project) => {
+          const title = (project.title || "").trim().toLowerCase();
+
+          if (title && !existingTitles.has(title)) {
+            projects.push(project);
+            existingTitles.add(title);
+          }
+        });
+      }
     }
-
-    const projects = await response.json();
-
-    if (!Array.isArray(projects)) {
-      throw new Error("Invalid project data.");
-    }
-
-    projectsGrid.replaceChildren();
-
-    if (projects.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "empty-text";
-      empty.textContent = "Projects will appear here soon.";
-
-      projectsGrid.appendChild(empty);
-      return;
-    }
-
-    projects.forEach((project) => {
-      projectsGrid.appendChild(renderProject(project));
-    });
-
   } catch (error) {
-    console.error("Project loading error:", error);
-
-    projectsGrid.replaceChildren();
-
-    const fallback = document.createElement("p");
-    fallback.className = "empty-text";
-    fallback.textContent =
-      "Projects are temporarily unavailable. Please try again later.";
-
-    projectsGrid.appendChild(fallback);
-
-    if (projectsNote) {
-      projectsNote.textContent = "";
-    }
+    // Featured projects will still be displayed if the API
+    // or database is temporarily unavailable.
+    console.warn("Could not load additional database projects:", error);
   }
+
+  projectsGrid.replaceChildren();
+
+  projects.forEach((project) => {
+    projectsGrid.appendChild(renderProject(project));
+  });
 }
 
 // ==========================================
