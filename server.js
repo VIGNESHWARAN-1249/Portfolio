@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const path = require("path");
@@ -18,6 +19,30 @@ app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
 
+// Reuse the MongoDB connection between requests.
+let mongoConnectionPromise;
+
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+
+  if (!process.env.MONGODB_URI) {
+    throw new Error("MONGODB_URI is missing.");
+  }
+
+  if (!mongoConnectionPromise) {
+    mongoConnectionPromise = mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 10000
+    }).catch((error) => {
+      mongoConnectionPromise = null;
+      throw error;
+    });
+  }
+
+  await mongoConnectionPromise;
+}
+
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
@@ -28,10 +53,23 @@ const apiLimiter = rateLimit({
 
 app.use("/api", apiLimiter);
 
+// Connect to MongoDB before handling API requests.
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+    res.status(503).json({ message: "Database connection failed." });
+  }
+});
+
 app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
-    database: mongoose.connection.readyState === 1 ? "connected" : "disconnected"
+    database: mongoose.connection.readyState === 1
+      ? "connected"
+      : "disconnected"
   });
 });
 
@@ -42,36 +80,36 @@ app.get("*", (req, res, next) => {
   if (req.path.startsWith("/api/")) {
     return res.status(404).json({ message: "API route not found." });
   }
+
   return res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
 app.use((err, req, res, next) => {
   console.error(err);
   const status = err.status || 500;
+
   res.status(status).json({
-    message: status === 500 ? "Something went wrong on the server." : err.message
+    message: status === 500
+      ? "Something went wrong on the server."
+      : err.message
   });
 });
 
-async function startServer() {
-  if (!process.env.MONGODB_URI) {
-    console.error("Missing MONGODB_URI. Copy .env.example to .env and add your MongoDB connection string.");
-    process.exit(1);
-  }
+// Local development: npm run dev
+if (require.main === module) {
+  connectDB()
+    .then(() => {
+      console.log("Connected to MongoDB.");
 
-  try {
-    await mongoose.connect(process.env.MONGODB_URI, {
-      serverSelectionTimeoutMS: 10000
+      app.listen(PORT, () => {
+        console.log(`Portfolio running at http://localhost:${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error("Could not connect to MongoDB:", error.message);
+      process.exit(1);
     });
-    console.log("Connected to MongoDB.");
-
-    app.listen(PORT, () => {
-      console.log(`Portfolio running at http://localhost:${PORT}`);
-    });
-  } catch (error) {
-    console.error("Could not connect to MongoDB:", error.message);
-    process.exit(1);
-  }
 }
 
-startServer();
+// Vercel needs the Express app exported.
+module.exports = app;
