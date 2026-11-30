@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vigneshwaran — Computer Science student and aspiring full-stack developer.">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Vigneshwaran | Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">V<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="nav-contact">Let's talk <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR OPPORTUNITIES</div>
+        <p class="hero-kicker">Hello, I'm</p>
+        <h1>Vigneshwaran<span class="accent">.</span></h1>
+        <h2>Computer Science Student <span class="muted">&</span><br> <span class="gradient-text">Aspiring Full-Stack Developer</span></h2>
+        <p class="hero-description">I enjoy building practical web applications, exploring AI, and turning ideas into useful digital experiences.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="button button-quiet" href="#contact">Get in touch</a>
+        </div>
+        <div class="social-links">
+          <!-- Replace these URLs with your own profile links. -->
+          <a href="https://github.com/VIGNESHWARAN-1249" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="code-card">
+          <div class="code-card-top"><i></i><i></i><i></i><span>developer.js</span></div>
+          <div class="code-lines">
+            <p><span class="code-purple">const</span> developer = {</p>
+            <p class="indent"><span class="code-blue">name</span>: <span class="code-green">'Vigneshwaran'</span>,</p>
+            <p class="indent"><span class="code-blue">focus</span>: <span class="code-green">'Full Stack'</span>,</p>
+            <p class="indent"><span class="code-blue">curious</span>: <span class="code-orange">true</span>,</p>
+            <p>};</p>
+            <p class="code-last"><span class="code-purple">while</span> (learning) { <span class="code-blue">build</span>(); }</p>
+          </div>
+          <div class="code-card-footer"><span class="pulse"></span> Always learning, always building</div>
+        </div>
+        <div class="floating-chip chip-top">{"< />"} <span>Clean code</span></div>
+        <div class="floating-chip chip-bottom"><span class="chip-spark">✳</span> Problem solver</div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="section-heading">
+        <p class="section-label">01 / ABOUT</p>
+        <h2>A little about <span class="gradient-text">me.</span></h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-lead">I'm a Computer Science and Engineering student at <strong>St. Joseph's College of Engineering, Chennai</strong>, interested in software development and AI-powered applications.</p>
+        <div class="about-detail">
+          <p>I like learning by building. From web applications to experimenting with AI tools, I enjoy understanding how things work and improving them one step at a time.</p>
+          <p>Currently strengthening my problem-solving skills and full-stack development fundamentals.</p>
+          <a class="text-link" href="#contact">Have a project in mind? Let's connect <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="skills">
+      <div class="section-heading">
+        <p class="section-label">02 / TOOLKIT</p>
+        <h2>Skills & <span class="gradient-text">technologies.</span></h2>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card"><span class="skill-icon">⌘</span><h3>Languages</h3><p>Java · C · C++ · Python · JavaScript</p></article>
+        <article class="skill-card"><span class="skill-icon">◈</span><h3>Frontend</h3><p>HTML · CSS · JavaScript · React basics</p></article>
+        <article class="skill-card"><span class="skill-icon">⌁</span><h3>Backend</h3><p>Node.js · Express.js · REST APIs</p></article>
+        <article class="skill-card"><span class="skill-icon">▦</span><h3>Database & tools</h3><p>MongoDB · Git · GitHub · VS Code</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="projects">
+      <div class="section-heading project-heading">
+        <div><p class="section-label">03 / SELECTED WORK</p><h2>Things I've <span class="gradient-text">built.</span></h2></div>
+        <p class="section-aside">A selection of projects and experiments.<br>More coming soon.</p>
+      </div>
+      <div class="projects-grid" id="projectsGrid">
+        <p class="loading-text">Loading projects<span class="loading-dots">...</span></p>
+      </div>
+      <p class="projects-note" id="projectsNote"></p>
+    </section>
+
+    <section class="section container contact-section" id="contact">
+      <div class="section-heading">
+        <p class="section-label">04 / CONTACT</p>
+        <h2>Let's make something <span class="gradient-text">great.</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <p>Have an opportunity, idea, or just want to say hello? My inbox is open.</p>
+          <!-- Replace with your real email address. -->
+          <a class="email-link" href="mailto:your.email@example.com">your.email@example.com <span>↗</span></a>
+          <p class="small-note">Update this email address in public/index.html before publishing.</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" placeholder="John Doe" maxlength="80" required>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="john@example.com" maxlength="120" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell me a little about it..." maxlength="2000" required></textarea>
+          <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="button button-primary submit-button" type="submit">Send message <span>↗</span></button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home">V<span>.</span></a>
+      <p>Designed & built with care.</p>
+      <p>© <span id="year"></span> Vigneshwaran</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
